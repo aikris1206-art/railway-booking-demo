@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Railway Booking Demo</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+header{
+background:#0b5ed7;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:900px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0b5ed7;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#084298;
+}
+
+.ticket{
+display:none;
+margin-top:25px;
+padding:20px;
+background:#e9f7ef;
+border:1px solid #28a745;
+border-radius:8px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Railway Booking Demo</h1>
+<p>Learning Project</p>
+</header>
+
+<div class="container">
+
+<h2>Book Your Ticket</h2>
+
+<div class="form-group">
+<input type="text" id="name" placeholder="Passenger Name">
+</div>
+
+<div class="form-group">
+<input type="text" id="from" placeholder="From Station">
+</div>
+
+<div class="form-group">
+<input type="text" id="to" placeholder="To Station">
+</div>
+
+<div class="form-group">
+<input type="date" id="date">
+</div>
+
+<div class="form-group">
+<select id="class">
+<option>Sleeper</option>
+<option>3A</option>
+<option>2A</option>
+<option>1A</option>
+</select>
+</div>
+
+<button onclick="bookTicket()">Book Ticket</button>
+
+<div class="ticket" id="ticket">
+<h3>Booking Successful</h3>
+<p id="details"></p>
+</div>
+
+</div>
+
+<footer>
+© Railway Booking Demo
+</footer>
+
+<script>
+function bookTicket(){
+
+let name=document.getElementById("name").value;
+let from=document.getElementById("from").value;
+let to=document.getElementById("to").value;
+let date=document.getElementById("date").value;
+let travelClass=document.getElementById("class").value;
+
+if(name==="" || from==="" || to==="" || date===""){
+alert("Please fill all fields");
+return;
+}
+
+document.getElementById("ticket").style.display="block";
+
+document.getElementById("details").innerHTML=
+"Passenger: " + name +
+"<br>From: " + from +
+"<br>To: " + to +
+"<br>Date: " + date +
+"<br>Class: " + travelClass +
+"<br><br>PNR: " +
+Math.floor(1000000000 + Math.random()*9000000000);
+}
+</script>
+
+</body>
+</html>
